@@ -39,6 +39,168 @@
       padding: 2rem;
     }
 
+    /* ── splash screen ── */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: #0a0a0f;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-orb-1 {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,0.25), transparent 70%);
+      top: -180px; right: -150px;
+      filter: blur(80px);
+      animation: orbFloat 8s ease-in-out infinite;
+    }
+    .splash-orb-2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139,92,246,0.2), transparent 70%);
+      bottom: -150px; left: -120px;
+      filter: blur(80px);
+      animation: orbFloat 10s ease-in-out infinite reverse;
+    }
+    @keyframes orbFloat {
+      0%,100% { transform: translate(0,0); }
+      33% { transform: translate(20px,-20px); }
+      66% { transform: translate(-15px,15px); }
+    }
+    .splash-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .splash-logo {
+      width: 72px; height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 32px; color: #fff;
+      box-shadow: 0 0 60px rgba(99,102,241,0.5);
+      margin-bottom: 24px;
+      animation: logoPop 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+    @keyframes logoPop {
+      from { transform: scale(0.5); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    .splash-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px; font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+    .splash-sub {
+      font-size: 15px; color: #94a3b8;
+      margin-bottom: 8px;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+    .splash-author {
+      font-size: 13px; color: #64748b;
+      margin-bottom: 40px;
+      animation: fadeUp 0.5s 0.4s ease both;
+    }
+    .splash-author span { color: #818cf8; }
+    .splash-bar-wrap {
+      width: 200px; height: 3px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      animation: fadeUp 0.5s 0.5s ease both;
+    }
+    .splash-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      border-radius: 99px;
+      animation: loadBar 1.8s 0.5s ease forwards;
+      width: 0%;
+    }
+    .splash-loading {
+      font-size: 11px; color: #475569;
+      margin-top: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      animation: fadeUp 0.5s 0.5s ease both;
+    }
+    .splash-tags {
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 36px;
+      animation: fadeUp 0.5s 0.35s ease both;
+    }
+    .splash-tag {
+      font-size: 11px; padding: 4px 10px; border-radius: 20px;
+      border: 1px solid rgba(99,102,241,0.3);
+      background: rgba(99,102,241,0.08);
+      color: #a5b4fc;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes loadBar {
+      0%   { width: 0%; }
+      40%  { width: 60%; }
+      70%  { width: 80%; }
+      100% { width: 100%; }
+    }
+
+    /* ── footer ── */
+    .site-footer {
+      margin-top: 28px;
+      padding: 18px 0 4px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+    }
+    .footer-logo-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; margin-bottom: 10px;
+    }
+    .footer-av {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 11px; color: #fff;
+    }
+    .footer-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 600; color: #f1f5f9;
+    }
+    .footer-pills {
+      display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .footer-pill {
+      font-size: 10px; padding: 2px 8px; border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #64748b;
+    }
+    .footer-copy {
+      font-size: 11px; color: #334155; line-height: 1.7;
+    }
+    .footer-copy a { color: #4f46e5; text-decoration: none; }
+    .footer-copy a:hover { text-decoration: underline; }
+
     /* ── outer glow orbs ── */
     body::before, body::after {
       content: '';
@@ -325,9 +487,77 @@
       to   { opacity: 1; transform: translateY(0); }
     }
     .msg-animate { animation: msgIn 0.25s ease forwards; }
+
+    /* ── MOBILE RESPONSIVE ── */
+    @media (max-width: 640px) {
+      body { padding: 0.75rem; align-items: flex-start; }
+      .demo-wrap { max-width: 100%; }
+      .demo-header { flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+      .bot-title { font-size: 14px; }
+      .bot-sub { font-size: 11px; }
+      .header-badges { margin-left: 0; width: 100%; flex-wrap: wrap; gap: 5px; }
+      .badge { font-size: 10px; padding: 2px 8px; }
+      .demo-layout { grid-template-columns: 1fr; gap: 10px; }
+      .sidebar { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 4px; scrollbar-width: none; }
+      .sidebar::-webkit-scrollbar { display: none; }
+      .sidebar-heading { display: none; }
+      .sidebar-tip { display: none; }
+      .sc-btn { flex-shrink: 0; padding: 7px 12px; border-radius: 20px; white-space: nowrap; }
+      .sc-name { font-size: 11px; margin-bottom: 0; }
+      .sc-tag { display: none; }
+      .chat-messages { min-height: 300px; max-height: 300px; padding: 11px; gap: 10px; }
+      .bubble { max-width: 92%; padding: 8px 10px; font-size: 12px; }
+      .bubble pre { font-size: 10.5px; padding: 8px 10px; }
+      .quick-pills { padding: 6px 10px 0; gap: 5px; }
+      .pill { font-size: 10px; padding: 3px 8px; }
+      .input-bar { padding: 8px 10px; gap: 6px; }
+      .chat-input { font-size: 12px; padding: 7px 10px; }
+      .send-btn { padding: 7px 12px; font-size: 12px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 10px; }
+      .met { padding: 8px 10px; }
+      .met-val { font-size: 18px; }
+      .met-lbl { font-size: 10px; }
+      .site-footer { margin-top: 18px; padding: 14px 0 8px; }
+      .footer-copy { font-size: 10px; }
+      .footer-pills { gap: 4px; }
+      .footer-pill { font-size: 9px; padding: 2px 6px; }
+      .splash-title { font-size: 26px; }
+      .splash-sub { font-size: 13px; }
+      .splash-author { font-size: 11px; text-align: center; padding: 0 1rem; }
+      .splash-logo { width: 56px; height: 56px; font-size: 24px; margin-bottom: 18px; }
+      .splash-tags { gap: 5px; padding: 0 1rem; }
+      .splash-tag { font-size: 10px; padding: 3px 8px; }
+    }
+    @media (max-width: 380px) {
+      .chat-messages { min-height: 250px; max-height: 250px; }
+      .bubble pre { font-size: 10px; }
+      .met-val { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
+
+<!-- ── SPLASH SCREEN ── -->
+<div id="splash">
+  <div class="splash-orb-1"></div>
+  <div class="splash-orb-2"></div>
+  <div class="splash-content">
+    <div class="splash-logo">Q</div>
+    <div class="splash-title">QATiBot v1.2</div>
+    <div class="splash-sub">AI Automation Testing Assistant</div>
+    <div class="splash-author">Solely developed by <span>Subash Sundar</span> &nbsp;·&nbsp; AI Automation Test Engineer</div>
+    <div class="splash-tags">
+      <span class="splash-tag">Claude 3.7 Sonnet</span>
+      <span class="splash-tag">Playwright</span>
+      <span class="splash-tag">Cypress</span>
+      <span class="splash-tag">PySpark</span>
+      <span class="splash-tag">LLM Testing</span>
+      <span class="splash-tag">SC Cleared</span>
+    </div>
+    <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+    <div class="splash-loading">Initialising QATiBot&hellip;</div>
+  </div>
+</div>
 
 <div class="demo-wrap">
 
@@ -401,7 +631,31 @@
     <div class="met"><div class="met-val g">60%</div><div class="met-lbl">Less manual review</div></div>
     <div class="met"><div class="met-val a">4–6h</div><div class="met-lbl">Saved per sprint</div></div>
     <div class="met"><div class="met-val i">14</div><div class="met-lbl">Defects caught pre-release</div></div>
-  </div>
+  </div>  <!-- ── FOOTER ── -->
+  <footer class="site-footer">
+    <div class="footer-logo-row">
+      <div class="footer-av">Q</div>
+      <span class="footer-name">QATiBot v1.2</span>
+    </div>
+    <div class="footer-pills">
+      <span class="footer-pill">Claude 3.7 Sonnet</span>
+      <span class="footer-pill">Playwright</span>
+      <span class="footer-pill">Cypress</span>
+      <span class="footer-pill">PySpark</span>
+      <span class="footer-pill">OpenAI Agents SDK</span>
+      <span class="footer-pill">LLM Testing</span>
+      <span class="footer-pill">BDD / Gherkin</span>
+      <span class="footer-pill">SC Cleared</span>
+    </div>
+    <div class="footer-copy">
+      &copy; 2025 Subash Sundar. All rights reserved.<br>
+      Solely designed and developed by <strong style="color:#818cf8;">Subash Sundar</strong> &mdash; AI Automation Test Engineer.<br>
+      <a href="https://github.com/SSundarwp" target="_blank">github.com/SSundarwp</a>
+      &nbsp;&middot;&nbsp;
+      <a href="mailto:subash.cbe@gmail.com">subash.cbe@gmail.com</a>
+      &nbsp;&middot;&nbsp; 07874 263987
+    </div>
+  </footer>
 
 </div>
 
@@ -873,6 +1127,12 @@ async function doSend() {
 }
 
 selSc(0);
+
+// dismiss splash after load bar completes
+setTimeout(() => {
+  document.getElementById('splash').classList.add('hide');
+}, 2400);
+
 </script>
 </body>
 </html>
